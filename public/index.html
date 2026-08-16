@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVA — Технотовари для вашого столу</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛒</text></svg>" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/">
+        <span class="brand-mark">N</span>
+        <span>NOVA</span>
+      </a>
+      <nav class="nav">
+        <a href="#catalog">Каталог</a>
+        <a href="#about">Про нас</a>
+        <a href="/api/docs" target="_blank" rel="noopener">API Docs</a>
+      </nav>
+      <button class="cart-toggle" id="cartToggle" aria-label="Кошик">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span id="cartCount" class="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Нова колекція 2026</p>
+        <h1>Технології, що<br />прикрашають ваш стіл</h1>
+        <p class="hero-sub">Клавіатури, миші, монітори та аксесуари для тих, хто цінує деталі. Швидка доставка, гарантія якості.</p>
+        <a href="#catalog" class="btn btn-primary">Дивитись каталог</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <img src="https://picsum.photos/seed/heroshot/600/600" alt="" class="hero-img" />
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="catalog">
+    <div class="section-heading">
+      <h2>Каталог товарів</h2>
+      <p>Все, що потрібно для ідеального робочого місця</p>
+    </div>
+    <div id="grid" class="grid">
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </div>
+  </main>
+
+  <section class="about" id="about">
+    <div class="container about-inner">
+      <div class="about-card">
+        <h3>🚚 Швидка доставка</h3>
+        <p>Відправляємо замовлення того ж дня по всій Україні.</p>
+      </div>
+      <div class="about-card">
+        <h3>🛡️ Гарантія якості</h3>
+        <p>Перевірене обладнання від надійних постачальників.</p>
+      </div>
+      <div class="about-card">
+        <h3>💬 Підтримка 24/7</h3>
+        <p>Завжди на зв'язку, щоб допомогти з вибором чи питаннями.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Демо-проєкт «NOVA Shop» — REST API на Node.js + TypeScript, вітрина на HTML/CSS/JS.</p>
+      <p><a href="/api/docs" target="_blank" rel="noopener">Документація API →</a></p>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Ваш кошик</h3>
+      <button id="cartClose" class="icon-btn" aria-label="Закрити">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items">
+      <p class="cart-empty">Кошик порожній</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Разом</span>
+        <span id="cartTotal">0 ₴</span>
+      </div>
+      <button id="checkoutBtn" class="btn btn-primary btn-block" disabled>Оформити замовлення</button>
+    </div>
+  </aside>
+
+  <!-- Checkout modal -->
+  <div class="modal-overlay" id="checkoutOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Оформлення замовлення</h3>
+        <button id="checkoutClose" class="icon-btn" aria-label="Закрити">✕</button>
+      </div>
+      <form id="checkoutForm">
+        <label>Ім'я
+          <input type="text" name="customer_name" required placeholder="Іван Іваненко" />
+        </label>
+        <label>Email
+          <input type="email" name="customer_email" required placeholder="ivan@example.com" />
+        </label>
+        <div id="checkoutError" class="form-error"></div>
+        <button type="submit" class="btn btn-primary btn-block">Підтвердити замовлення</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
